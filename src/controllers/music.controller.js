@@ -63,8 +63,12 @@ async function createAlbum(req,res){
 
 async function getAllMusics(req,res){
 
-    const musics = await musicModel.find()
-        .populate("artist", "username email")
+    const musics = await musicModel
+    .find()
+    .skip(1)
+    .limit(1)
+    .populate("artist","username email")
+    .populate("artist", "username email")
 
 
     res.status(200).json({
